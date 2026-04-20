@@ -1,0 +1,26 @@
+---
+- name: Managed File and Directory Operations
+  hosts: production
+  become: yes
+  tasks:
+    - name: Create a directory at /opt/myapp
+      ansible.builtin.file:
+        path: /opt/myapp
+        state: directory
+        mode: "0755"
+        owner: root
+        group: root
+
+    - name: Create the config file at /opt/myapp/config.txt
+      ansible.builtin.file:
+        path: /opt/myapp/config.txt
+        state: touch
+        mode: "0644"
+        owner: root
+        group: root
+
+    - name: Add production environment line to the config file
+      ansible.builtin.lineinfile:
+        path: /opt/myapp/config.txt
+        line: environment=production
+        state: present

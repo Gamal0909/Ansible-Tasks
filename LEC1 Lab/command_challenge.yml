@@ -1,0 +1,11 @@
+---
+- name: Command-only Challenge Playbook
+  hosts: production
+  become: yes
+
+  tasks:
+    - name: Check disk usage using command module
+      command: df -h
+
+    - name: Count .cfg files in /home/ansible using command module
+      command: bash -c "ls /home/ansible | grep '\.cfg$' | wc -l"

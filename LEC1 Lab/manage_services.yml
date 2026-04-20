@@ -1,0 +1,13 @@
+---
+- name: Manage Services
+  hosts: production
+  become: yes
+  tasks:
+    - name: Checks if the SSH service is running on all servers
+      ansible.builtin.service:
+        name: "{{ (ansible_os_family == 'Debian') | ternary('ssh', 'sshd') }}"
+        state: started
+    - name: Ensures the SSH service is enabled to start on boot
+      ansible.builtin.service:
+        name: "{{ (ansible_os_family == 'Debian') | ternary('ssh', 'sshd') }}"
+        enabled: yes

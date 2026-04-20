@@ -1,0 +1,24 @@
+---
+- name: Install Tools
+  become: yes
+  hosts: production
+  tasks:
+    - name: Install curl (Handling Amazon Linux conflicts)
+      ansible.builtin.dnf:
+        name: curl
+        state: present
+        allowerasing: yes
+      when: ansible_os_family == "RedHat"
+
+    - name: Install curl (Ubuntu)
+      ansible.builtin.apt:
+        name: curl
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: Install tree and wget (generic)
+      ansible.builtin.package:
+        name:
+          - tree
+          - wget
+        state: present
